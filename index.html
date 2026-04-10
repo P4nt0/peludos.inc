@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Guau Miau! Adopción de Mascotas</title>
+    <style>
+        /* =========================================
+           VARIABLES Y PALETA DE COLORES (Saturación reducida)
+           ========================================= */
+        :root {
+            --cyan: #99eeee;      /* Cian Pastel */
+            --magenta: #ee99cc;   /* Magenta Suave / Rosado */
+            --yellow: #fdf599;    /* Amarillo Crema */
+            --black: #1a1a1a;
+            --white: #FAFAFA;
+            --border-thick: 5px solid var(--black);
+            --shadow-hard: 8px 8px 0px var(--black);
+            --shadow-hard-hover: 12px 12px 0px var(--black);
+        }
+
+        /* =========================================
+           RESET Y TIPOGRAFÍA DIVERTIDA
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Black', Impact, sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            background-image: radial-gradient(var(--black) 10%, transparent 11%), radial-gradient(var(--black) 10%, transparent 11%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            background-attachment: fixed;
+        }
+
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-left: var(--border-thick);
+            border-right: var(--border-thick);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* =========================================
+           TICKER (CINTA CORREDIZA)
+           ========================================= */
+        .ticker {
+            background-color: var(--yellow);
+            color: var(--black);
+            border-bottom: var(--border-thick);
+            padding: 10px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .ticker-content {
+            display: inline-block;
+            animation: scroll 15s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* =========================================
+           HEADER (ENCABEZADO)
+           ========================================= */
+        header {
+            background-color: var(--cyan);
+            border-bottom: var(--border-thick);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: var(--white);
+            text-shadow: 3px 3px 0 var(--black), -2px -2px 0 var(--black), 2px -2px 0 var(--black), -2px 2px 0 var(--black), 2px 2px 0 var(--black);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: rotate(-3deg);
+        }
+
+        .logo svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: var(--magenta);
+            padding: 10px 20px;
+            border: var(--border-thick);
+            box-shadow: 4px 4px 0 var(--black);
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 var(--black);
+            background: var(--yellow);
+        }
+
+        /* =========================================
+           HERO SECTION (SECCIÓN PRINCIPAL)
+           ========================================= */
+        .hero {
+            display: flex;
+            padding: 60px 40px;
+            gap: 40px;
+            align-items: center;
+            background-color: var(--magenta);
+            border-bottom: var(--border-thick);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            color: var(--yellow);
+            text-shadow: 4px 4px 0 var(--black);
+        }
+
+        .hero-text p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--white);
+            text-shadow: 2px 2px 0 var(--black);
+            font-family: sans-serif;
+            font-weight: 900;
+        }
+
+        .btn-big {
+            display: inline-block;
+            background: var(--cyan);
+            color: var(--black);
+            font-size: 1.5rem;
+            padding: 15px 30px;
+            text-decoration: none;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-big:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: var(--shadow-hard-hover);
+            background: var(--yellow);
+        }
+
+        .hero-graphics {
+            flex: 1;
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .blob1 {
+            position: absolute;
+            width: 300px; height: 300px;
+            background: var(--cyan);
+            border: var(--border-thick);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        /* =========================================
+           GALERÍA DE MASCOTAS
+           ========================================= */
+        .pets-section {
+            padding: 60px 40px;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 3px 3px 0 var(--cyan);
+            transform: rotate(2deg);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: var(--shadow-hard-hover);
+        }
+
+        .card:nth-child(3n+1) { background: var(--cyan); }
+        .card:nth-child(3n+2) { background: var(--yellow); }
+        .card:nth-child(3n+3) { background: var(--magenta); }
+
+        .card-img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: repeating-linear-gradient(45deg, var(--white), var(--white) 10px, transparent 10px, transparent 20px);
+            border-bottom: var(--border-thick);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+            background-color: #ddd;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--white);
+            text-shadow: 2px 2px 0 var(--black);
+        }
+        
+        .card:nth-child(3n+2) .card-title { color: var(--magenta); } 
+
+        .tag {
+            display: inline-block;
+            background: var(--white);
+            border: 3px solid var(--black);
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+
+        .card-desc {
+            font-family: sans-serif;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .btn-small {
+            display: block;
+            text-align: center;
+            background: var(--black);
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px;
+            border: 3px solid var(--black);
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .card:hover .btn-small {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* =========================================
+           SECCIÓN DIVERTIDA
+           ========================================= */
+        .art-break {
+            background-color: var(--yellow);
+            border-top: var(--border-thick);
+            border-bottom: var(--border-thick);
+            padding: 40px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .art-break svg {
+            width: 150px;
+            height: 150px;
+            transition: transform 0.3s;
+        }
+
+        .art-break svg:hover {
+            transform: scale(1.2) rotate(15deg);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 40px;
+            font-family: sans-serif;
+        }
+
+        footer h2 {
+            color: var(--cyan);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 3rem; }
+            header { flex-direction: column; gap: 20px; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticker">
+        <div class="ticker-content">
+            🐾 ¡ADOPTA, NO COMPRES! 🐾 ¡DALE UNA OPORTUNIDAD A UN CALLEJERITO! 🐶 ¡AMOR INCONDICIONAL DISPONIBLE! 🐱 🦜 ¡LLENA TU CASA DE PELOS Y FELICIDAD! 🐰
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        <header>
+            <div class="logo">
+                <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="var(--yellow)" stroke="var(--black)" stroke-width="5"/>
+                    <path d="M 15 40 Q -10 60 15 80" fill="var(--cyan)" stroke="var(--black)" stroke-width="5"/>
+                    <path d="M 85 40 Q 110 60 85 80" fill="var(--cyan)" stroke="var(--black)" stroke-width="5"/>
+                    <circle cx="35" cy="40" r="5" fill="var(--black)"/>
+                    <circle cx="65" cy="40" r="5" fill="var(--black)"/>
+                    <ellipse cx="50" cy="65" rx="20" ry="15" fill="var(--white)" stroke="var(--black)" stroke-width="5"/>
+                    <circle cx="50" cy="60" r="6" fill="var(--magenta)"/>
+                    <path d="M 50 66 L 50 75 M 40 70 Q 50 80 60 70" fill="none" stroke="var(--black)" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                PELUDOS.INC
+            </div>
+            <nav>
+                <a href="#adoptar">¡Quiero Adoptar!</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h1>EL AMOR NO SE COMPRA. <br>¡SE RESCATA!</h1>
+                <p>Encuentra a tu nuevo mejor amigo. Sí, va a morder tus zapatos, pero te va a amar para siempre.</p>
+                <a href="#adoptar" class="btn-big">Ver Pancitas Disponibles 👇</a>
+            </div>
+            <div class="hero-graphics">
+                <div class="blob1"></div>
+                <svg viewBox="0 0 200 200" style="position: absolute; width: 250px; z-index: 3; transform: rotate(10deg);">
+                    <polygon points="20,80 50,20 80,60" fill="var(--magenta)" stroke="var(--black)" stroke-width="6" stroke-linejoin="round"/>
+                    <polygon points="180,80 150,20 120,60" fill="var(--magenta)" stroke="var(--black)" stroke-width="6" stroke-linejoin="round"/>
+                    <circle cx="100" cy="110" r="80" fill="var(--white)" stroke="var(--black)" stroke-width="6"/>
+                    <circle cx="70" cy="90" r="15" fill="var(--cyan)" stroke="var(--black)" stroke-width="4"/>
+                    <circle cx="70" cy="90" r="5" fill="var(--black)"/>
+                    <circle cx="130" cy="90" r="20" fill="var(--yellow)" stroke="var(--black)" stroke-width="4"/>
+                    <circle cx="130" cy="90" r="5" fill="var(--black)"/>
+                    <line x1="10" y1="110" x2="40" y2="120" stroke="var(--black)" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="10" y1="130" x2="40" y2="130" stroke="var(--black)" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="190" y1="110" x2="160" y2="120" stroke="var(--black)" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="190" y1="130" x2="160" y2="130" stroke="var(--black)" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M 90 130 Q 100 150 110 130" fill="none" stroke="var(--black)" stroke-width="5" stroke-linecap="round"/>
+                    <polygon points="95,120 105,120 100,128" fill="var(--magenta)"/>
+                </svg>
+            </div>
+        </section>
+
+        <div class="art-break">
+            <h2 style="transform: rotate(-5deg); text-shadow: 2px 2px 0 var(--white); font-size: 2rem;">¡ALERTA DE TERNURA! 🚨</h2>
+            <svg viewBox="0 0 100 50">
+                <path d="M 20 10 C 10 0, 0 10, 10 25 C 0 40, 10 50, 20 40 L 80 40 C 90 50, 100 40, 90 25 C 100 10, 90 0, 80 10 Z" fill="var(--cyan)" stroke="var(--black)" stroke-width="4"/>
+            </svg>
+            <svg viewBox="0 0 100 50">
+                <path d="M 90 25 Q 50 0 10 25 Q 50 50 90 25" fill="var(--magenta)" stroke="var(--black)" stroke-width="4"/>
+                <polygon points="10,25 0,10 0,40" fill="var(--yellow)" stroke="var(--black)" stroke-width="4"/>
+                <circle cx="70" cy="22" r="3" fill="var(--black)"/>
+            </svg>
+        </div>
+
+        <section id="adoptar" class="pets-section">
+            <h2 class="section-title">ELIGE A TU CAOS FAVORITO</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-img-placeholder" style="background-color: #ffd1dc;">
+                        [Imagen de un perro mestizo con una oreja levantada y la lengua afuera] 🐶
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">FIRULAIS</h3>
+                        <span class="tag">🐕 Mestizo - 3 años</span>
+                        <p class="card-desc">Experto mundial en dormir en el sofá y robar calcetines. Nivel de energía: 1000%.</p>
+                        <a href="#" class="btn-small">MÍRAME FIJAMENTE</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-placeholder" style="background-color: #d1faff;">
+                        [Imagen de un gato negro gordo mirando con desprecio] 🐈‍⬛
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">SEÑOR BIGOTES</h3>
+                        <span class="tag">🐈 Jefe de la casa - 5 años</span>
+                        <p class="card-desc">Te juzgará en silencio mientras comes. Le gusta tirar cosas de la mesa por diversión.</p>
+                        <a href="#" class="btn-small">OBEDÉCEME</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-placeholder" style="background-color: #ffd1ff;">
+                        [Imagen de un loro verde gritando] 🦜
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">PAQUITO</h3>
+                        <span class="tag">🦜 Alarma con plumas - 2 años</span>
+                        <p class="card-desc">Conoce 3 insultos y el sonido del microondas. No apto para amantes del silencio.</p>
+                        <a href="#" class="btn-small">¡QUIERO RUIDO!</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-placeholder" style="background-color: #ffffd1;">
+                        [Imagen de un conejo comiendo un cable] 🐰
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">DESTRUCTOR</h3>
+                        <span class="tag">🐇 Orejón ninja - 1 año</span>
+                        <p class="card-desc">Su dieta consiste en zanahorias y cargadores de iPhone. Es demasiado suave para enojarse con él.</p>
+                        <a href="#" class="btn-small">ARRIÉSGATE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <h2>¿No puedes adoptar? ¡Comparte o Dona!</h2>
+            <p>Hecho con 💛 y muchísimo ☕ por los amantes de los animales.</p>
+            <p style="margin-top: 20px; font-weight: bold; font-size: 1.5rem;">¡GUAU! ¡MIAU! ¡CUA!</p>
+        </footer>
+    </div>
+</body>
+</html>
